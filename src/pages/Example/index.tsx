@@ -12,6 +12,7 @@ import { API } from '../../slots/API';
 import CodeRunner from '../../slots/CodeRunner';
 import { getDemoInfo } from '../../slots/CodeRunner/utils';
 import { ExampleTopic } from '../../types';
+import NotFound from '../404';
 import { CollapsedIcon } from './components/CollapsedIcon';
 import styles from './index.module.less';
 
@@ -89,7 +90,7 @@ const Example: React.FC = () => {
   const showAPI = every([get(themeConfig, 'showAPIDoc'), topic, example], Boolean);
 
   if (!currentDemo) {
-    return null;
+    return <NotFound />;
   }
 
   return (
